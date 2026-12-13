@@ -23,6 +23,15 @@ async function handle({id,type,payload}) {
       py.globals.set('sheet_input',payload.sheet);
       py.globals.set('row_input',payload.row||'');
       result=py.runPython('explore(level_input, sheet_input, row_input)');
+    } else if(type==='profile') {
+      py.globals.set('level_input',payload.level);
+      result=py.runPython('profile(level_input)');
+    } else if(type==='levels') {
+      result=py.runPython('level_summary()');
+    } else if(type==='compare') {
+      py.globals.set('fine_input',payload.fine);
+      py.globals.set('coarse_input',payload.coarse);
+      result=py.runPython('compare(fine_input, coarse_input)');
     } else if(type==='ripple') {
       py.globals.set('level_input',payload.level);
       py.globals.set('scenario_input',JSON.stringify(payload.shocks));

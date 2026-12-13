@@ -75,8 +75,8 @@ th{font-weight:700}
 thead{position:sticky;top:0;background:var(--head);box-shadow:0 2px 0 var(--ink)}
 tbody tr:hover{background:var(--acc-soft)}
 caption{text-align:left;padding:12px;color:var(--muted);font-size:.9rem}
-#cells td:last-child,#result-rows td:nth-child(n+3),#link-rows td:nth-child(3),#link-rows td:nth-child(4),#fd-rows td:nth-child(n+2){text-align:right}
-table:has(#cells) th:last-child,table:has(#result-rows) th:nth-child(n+3),table:has(#link-rows) th:nth-child(3),table:has(#link-rows) th:nth-child(4),table:has(#fd-rows) th:nth-child(n+2){text-align:right}
+#cells td:last-child,#result-rows td:nth-child(n+3),#link-rows td:nth-child(3),#link-rows td:nth-child(4),#link-rows td:nth-child(5),#fd-rows td:nth-child(n+2){text-align:right}
+table:has(#cells) th:last-child,table:has(#result-rows) th:nth-child(n+3),table:has(#link-rows) th:nth-child(3),table:has(#link-rows) th:nth-child(4),table:has(#link-rows) th:nth-child(5),table:has(#fd-rows) th:nth-child(n+2){text-align:right}
 th:last-child{white-space:nowrap}
 /* result cards and bars */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
@@ -111,3 +111,14 @@ h1,h2,h3,p,label,.card,.note,li{word-break:keep-all;overflow-wrap:break-word}
 table:has(#ripple-rows) th:nth-child(2),table:has(#ripple-rows) th:nth-child(3){text-align:right}
 #ripple-summary{border-left:5px solid var(--acc);padding-left:14px}
 .chart text{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+
+/* 과제물2 확장: 분류 비교 · 시나리오 비교 · 의존도 */
+td.num,th.num{text-align:right}
+td.s-keep{color:var(--c-fwd);font-weight:700}td.s-lost{color:var(--acc);font-weight:700}td.s-add{color:var(--c-back);font-weight:700}
+.sg0{fill:var(--ink);background:var(--ink)}.sg1{fill:var(--acc);background:var(--acc)}.sg2{fill:var(--c-back);background:var(--c-back)}.sg3{fill:var(--c-ind);background:var(--c-ind)}
+.chart text.in{fill:var(--surface);stroke:none;font-weight:600}
+#preset-list{margin:0 0 8px;padding-left:20px;font-size:.92rem}#preset-list li{margin:3px 0}
+#preset-btns button,#sc-clear,#sc-csv,#pair-csv,#dep-csv,#sc-rows button,#dep-rows button{background:transparent;color:var(--ink);border-color:var(--ink)}
+#preset-btns button:hover:not(:disabled),#sc-clear:hover,#sc-csv:hover,#pair-csv:hover,#dep-csv:hover,#sc-rows button:hover,#dep-rows button:hover{background:var(--ink);color:var(--surface)}
+#sc-rows button,#dep-rows button{font-size:.8rem;padding:2px 10px;margin:0;white-space:nowrap}
+#cmp-run,#sc-presets,#sc-save{margin-right:8px}
